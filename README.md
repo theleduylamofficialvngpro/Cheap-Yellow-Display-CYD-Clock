@@ -26,7 +26,18 @@
 <!-- PHOTO: add docs/photo.jpg -->
 <img src="docs/photo.jpg" alt="CYD Clock photo" width="640"/>
 
+
 </div>
+
+<br/>
+
+## 🎬 Demo
+
+<!-- VIDEO: add docs/video.mp4 (or drag a video into this README in the GitHub editor to embed it inline) -->
+
+https://github.com/user-attachments/assets/0bf144ca-9520-494a-8e4a-1abfae44b37b
+
+<br/>
 
 
 ## 📑 Contents
