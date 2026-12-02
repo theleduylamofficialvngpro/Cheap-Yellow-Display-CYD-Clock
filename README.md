@@ -28,14 +28,6 @@
 
 </div>
 
-<br/>
-
-## 🎬 Demo
-
-<!-- VIDEO: add docs/video.mp4 (or drag a video into this README in the GitHub editor to embed it inline) -->
-▶️ **[Watch the demo video](docs/video.mp4)**
-
-<br/>
 
 ## 📑 Contents
 
