@@ -42,7 +42,7 @@ https://github.com/user-attachments/assets/0bf144ca-9520-494a-8e4a-1abfae44b37b
 
 ## 📑 Contents
 
-[Highlights](#-highlights) · [Features](#-features) · [Quick start](#-quick-start) · [Hardware](#-hardware) · [Remote web & hotspot](#️-remote-web--hotspot) · [Settings](#️-settings) · [Controls](#-controls) · [Troubleshooting](#️-troubleshooting) · [How it works](#-how-it-works) · [FAQ](#-faq) · [Roadmap](#️-roadmap) · [Contributing](#-contributing) · [License](#-license)
+[Highlights](#-highlights) · [Features](#-features) · [Quick start](#-quick-start) · [Install .bin](#-install-the-bin-file-no-arduino-ide) · [Hardware](#-hardware) · [Remote web & hotspot](#️-remote-web--hotspot) · [Settings](#️-settings) · [Controls](#-controls) · [Troubleshooting](#️-troubleshooting) · [How it works](#-how-it-works) · [FAQ](#-faq) · [Roadmap](#️-roadmap) · [Contributing](#-contributing) · [License](#-license)
 
 <br/>
 
@@ -88,6 +88,47 @@ https://github.com/user-attachments/assets/0bf144ca-9520-494a-8e4a-1abfae44b37b
 4. Upload  →  tap the corners to calibrate  →  Settings → Wi‑Fi
 5. Open http://<CYD IP> in your browser 🎉
 ```
+
+<br/>
+
+## 📥 Install the .bin file (no Arduino IDE)
+
+Don't want to compile? Flash the ready‑made firmware straight from your browser.
+
+**You need:** a CYD, a USB cable, and **Chrome or Edge** on a computer.
+
+1. Download [`firmware/CYD_Clock_FULL_0x0.bin`](https://github.com/theleduylamofficialvngpro/Cheap-Yellow-Display-CYD-Clock/raw/main/firmware/CYD_Clock_FULL_0x0.bin) (or open the file and press the download button).
+2. Plug the CYD in over USB.
+3. Open the web flasher: **<https://espressif.github.io/esptool-js/>**
+4. Click **Connect** and choose the CYD's serial port.
+5. In the address box type **`0`** (that is `0x0`), then choose `CYD_Clock_FULL_0x0.bin`.
+6. Click **Program** and wait until it reaches 100 %.
+7. Press the **RESET** button on the board (or replug USB). The clock starts.
+
+<details>
+<summary><b>Flash from the command line instead</b></summary>
+
+```bash
+python -m pip install esptool
+python -m esptool --chip esp32 --port COM5 --baud 460800 write_flash 0x0 CYD_Clock_FULL_0x0.bin
+```
+
+Replace `COM5` with your port (`/dev/ttyUSB0` on Linux, `/dev/cu.usbserial-*` on macOS).
+</details>
+
+<details>
+<summary><b>Can't connect?</b></summary>
+
+- Use a **data** USB cable (some cables only charge).
+- Hold the **BOOT** button while the flasher says *Connecting…*, then release it.
+- Close other programs that use the serial port (Arduino IDE serial monitor, etc.).
+- Try a lower speed, such as 115200, in the flasher's baud setting.
+</details>
+
+> [!NOTE]
+> Flashing replaces whatever is on the CYD. After the first start you may be asked to tap the screen corners (touch calibration) and set up Wi‑Fi again.
+>
+> **Build info:** ESP32 Arduino core 2.0.17 · LovyanGFX 1.3.1 · partition *Huge APP (3MB No OTA)* · flash at address `0x0`.
 
 <br/>
 
@@ -266,6 +307,8 @@ MIT – see [LICENSE](LICENSE).
 1. Cài thư viện **LovyanGFX**.
 2. Mở `CYD_Clock/CYD_Clock.ino`, chọn *ESP32 Dev Module*, Partition Scheme **Huge APP (3MB No OTA)**.
 3. Nạp code, chạm 4 góc để hiệu chỉnh, rồi vào *Cài đặt → Wi‑Fi*.
+
+**Nạp file .bin (không cần Arduino IDE):** tải `firmware/CYD_Clock_FULL_0x0.bin`, mở <https://espressif.github.io/esptool-js/> bằng Chrome/Edge, bấm *Connect*, điền địa chỉ `0`, chọn file `.bin`, bấm *Program*, xong thì bấm RESET trên board. Nếu không kết nối được, giữ nút **BOOT** khi thấy "Connecting…".
 
 **Web từ xa:** khi CYD đã có Wi‑Fi, mở `http://<IP của CYD>` (xem trong *Cài đặt → Web điều khiển*). Khi chưa có mạng, CYD phát Wi‑Fi `CYD-Clock-XXXX`, mật khẩu `cydclock`, mở `http://192.168.4.1` để chọn Wi‑Fi.
 
